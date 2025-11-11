@@ -1,118 +1,177 @@
-/**
- * Sample React Native App
- * https://github.com/facebook/react-native
- *
- * @format
- */
+import React, { useState, useEffect,useContext  } from 'react';
+import { View, Text, TouchableOpacity } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from '@react-navigation/stack';
+import { Provider } from 'react-native-paper';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
+import Splash from './Asserts/Screens/Splash';
+import Login1 from './Asserts/Screens/Login1';
+import Login2 from './Asserts/Screens/Login2';
+import Otp from './Asserts/Screens/Otp';
+import Signup from './Asserts/Screens/Signup';
+import Home from './Asserts/Screens/Home';
+import Forgotpsw from './Asserts/Screens/Forgotpsw';
+import Creatpsw from './Asserts/Screens/Creatpsw';
+import Search from './Asserts/Screens/Search';
+import Notifications from './Asserts/Screens/Notifications';
+import Bookmark from './Asserts/Screens/Bookmark';
+import Profile from './Asserts/Screens/Profile';
+import Editprofile from './Asserts/Screens/Editprofile';
+import Recentlybooked from './Asserts/Screens/Recentlybooked';
+import Notificationsettings from './Asserts/Screens/Notificationsettings';
+import Security from './Asserts/Screens/Security';
+import Hoteldetails from './Asserts/Screens/Hoteldetails';
+import Gallery from './Asserts/Screens/Gallery';
+import Reviews from './Asserts/Screens/Reviews';
+import BookingScreen from './Asserts/Screens/Bookinghistory';
+import { ThemeProvider, ThemeContext } from './Asserts/ThemeContext';
+import { lightTheme, darkTheme } from './Asserts/thems';
+import TicketScreen from './Asserts/Screens/Ticket';
+import Payment from './Asserts/Screens/Payment'
 
-import React from 'react';
-import type {PropsWithChildren} from 'react';
-import {
-  SafeAreaView,
-  ScrollView,
-  StatusBar,
-  StyleSheet,
-  Text,
-  useColorScheme,
-  View,
-} from 'react-native';
+const Stack = createStackNavigator();
+const Tab = createBottomTabNavigator();
 
-import {
-  Colors,
-  DebugInstructions,
-  Header,
-  LearnMoreLinks,
-  ReloadInstructions,
-} from 'react-native/Libraries/NewAppScreen';
 
-type SectionProps = PropsWithChildren<{
-  title: string;
-}>;
+const AppContent = () => {
+  const { theme } = useContext(ThemeContext); 
+const selectedTheme = theme === 'dark' ? darkTheme : lightTheme;
 
-function Section({children, title}: SectionProps): React.JSX.Element {
-  const isDarkMode = useColorScheme() === 'dark';
   return (
-    <View style={styles.sectionContainer}>
-      <Text
-        style={[
-          styles.sectionTitle,
-          {
-            color: isDarkMode ? Colors.white : Colors.black,
-          },
-        ]}>
-        {title}
-      </Text>
-      <Text
-        style={[
-          styles.sectionDescription,
-          {
-            color: isDarkMode ? Colors.light : Colors.dark,
-          },
-        ]}>
-        {children}
-      </Text>
-    </View>
+    <NavigationContainer theme={{ colors: selectedTheme }}>
+      <Stack.Navigator initialRouteName="Splash">
+        <Stack.Screen name="Splash" component={Splash} options={{ headerShown: false }} />
+        <Stack.Screen name="Main" component={TabStackNav} options={{ headerShown: false }} />
+        <Stack.Screen name="Login1" component={Login1} options={{ headerShown: false }} />
+        <Stack.Screen name="Login2" component={Login2} options={{ headerShown: false }} />
+        <Stack.Screen name="Forgotpsw" component={Forgotpsw} options={{ headerShown: false }} />
+        <Stack.Screen name="Otp" component={Otp} options={{ headerShown: false }} />
+        <Stack.Screen name="Signup" component={Signup} options={{ headerShown: false }} />
+        <Stack.Screen name="Creatpsw" component={Creatpsw} options={{ headerShown: false }} />
+        <Stack.Screen name="Home" component={Home} options={{ headerShown: false }} />
+        <Stack.Screen name="Search" component={Search} options={{ headerShown: false }} />
+        <Stack.Screen name="Notifications" component={Notifications} options={{ headerShown: false }} />
+        <Stack.Screen name="Bookmark" component={Bookmark} options={{ headerShown: false }} />
+        <Stack.Screen name="Profile" component={Profile} options={{ headerShown: false }} />
+        <Stack.Screen name="Editprofile" component={Editprofile} options={{ headerShown: false }} />
+        <Stack.Screen name="Recentlybooked" component={Recentlybooked} options={{ headerShown: false }} />
+        <Stack.Screen name="Notificationsettings" component={Notificationsettings} options={{ headerShown: false }} />
+        <Stack.Screen name="Security" component={Security} options={{ headerShown: false }} />
+        <Stack.Screen name="Hoteldetails" component={Hoteldetails} options={{ headerShown: false }} />
+        <Stack.Screen name="Gallery" component={Gallery} options={{ headerShown: false }} />
+        <Stack.Screen name="Reviews" component={Reviews} options={{ headerShown: false }} />
+        <Stack.Screen name="BookingScreen" component={BookingScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="TicketScreen" component={TicketScreen} options={{ headerShown: false }} />
+        <Stack.Screen name="Payment" component={Payment} options={{ headerShown: false }} />
+
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+};
+
+export default function App() {
+  return (
+   <ThemeProvider>
+  <Provider>
+    <AppContent />
+  </Provider>
+</ThemeProvider>
   );
 }
 
-function App(): React.JSX.Element {
-  const isDarkMode = useColorScheme() === 'dark';
-
-  const backgroundStyle = {
-    backgroundColor: isDarkMode ? Colors.darker : Colors.lighter,
-  };
-
+const TabStackNav = () => {
   return (
-    <SafeAreaView style={backgroundStyle}>
-      <StatusBar
-        barStyle={isDarkMode ? 'light-content' : 'dark-content'}
-        backgroundColor={backgroundStyle.backgroundColor}
+    <Tab.Navigator
+      initialRouteName="Splash"
+      screenOptions={{
+        tabBarShowLabel: false,
+        tabBarLabelStyle: {
+          fontSize: 12,
+          fontWeight: 'bold',
+        
+        },
+        tabBarActiveTintColor: 'green',
+        tabBarInactiveTintColor: 'black',
+        tabBarStyle: {
+          position: 'absolute',
+          height: 60,
+          paddingTop: 5,
+          backgroundColor: 'black',
+          // borderTopWidth: 0,
+          elevation: 10,
+          shadowColor: '#000',
+          shadowOpacity: 0.1,
+          shadowRadius: 10,
+          borderRadius: 30,
+          marginBottom: 10,
+          borderWidth:1,
+          borderColor:'lightgray',
+          margin:10
+      
+          
+        },
+        tabBarIconStyle: {
+          marginTop: 0,
+        },
+        tabBarLabelStyle: {
+          fontSize: 14,
+          fontWeight: 'bold',
+          textAlign: 'center',
+         
+        },
+        tabBarItemStyle: {
+          borderRadius: 10,
+          
+          
+        },
+      }}
+    >
+      <Tab.Screen
+        name="Home"
+        component={Home}
+        options={{
+          headerShown: false,
+          tabBarIcon: ({ focused }) => (
+            <Icon name="home-outline" size={36} color={focused ? "green" : "white"} />
+          ),
+        }}
       />
-      <ScrollView
-        contentInsetAdjustmentBehavior="automatic"
-        style={backgroundStyle}>
-        <Header />
-        <View
-          style={{
-            backgroundColor: isDarkMode ? Colors.black : Colors.white,
-          }}>
-          <Section title="Step One">
-            Edit <Text style={styles.highlight}>App.tsx</Text> to change this
-            screen and then come back to see your edits.
-          </Section>
-          <Section title="See Your Changes">
-            <ReloadInstructions />
-          </Section>
-          <Section title="Debug">
-            <DebugInstructions />
-          </Section>
-          <Section title="Learn More">
-            Read the docs to discover what to do next:
-          </Section>
-          <LearnMoreLinks />
-        </View>
-      </ScrollView>
-    </SafeAreaView>
+      <Tab.Screen
+        name="Search"
+        component={Search}
+        options={{
+          headerShown: false,
+          tabBarIcon: ({ focused }) => (
+            <Icon name="magnify" size={36} color={focused ? "green" : "white"} />
+          ),
+          tabBarLabel: 'Search location',
+        }}
+      />
+      <Tab.Screen
+        name="Booking"
+        component={BookingScreen}
+        options={{
+          headerShown: false,
+          tabBarIcon: ({ focused }) => (
+            <Icon name="note-text" size={36} color={focused ? "green" : "white"} />
+          ),
+          tabBarLabel: 'Bookmark',
+        }}
+      />
+      <Tab.Screen
+        name="Profile"
+        component={Profile}
+        options={{
+          headerShown: false,
+          tabBarIcon: ({ focused }) => (
+            <Icon name="account-circle-outline" size={34} color={focused ? "green" : "white"} />
+          ),
+          tabBarLabel: 'Profile',
+        }}
+      />
+    </Tab.Navigator>
   );
-}
+};
 
-const styles = StyleSheet.create({
-  sectionContainer: {
-    marginTop: 32,
-    paddingHorizontal: 24,
-  },
-  sectionTitle: {
-    fontSize: 24,
-    fontWeight: '600',
-  },
-  sectionDescription: {
-    marginTop: 8,
-    fontSize: 18,
-    fontWeight: '400',
-  },
-  highlight: {
-    fontWeight: '700',
-  },
-});
 
-export default App;
